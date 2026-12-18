@@ -1,0 +1,29 @@
+{
+  "name": "space-js",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SPACE academic scheduling and room reservation system",
+  "scripts": {
+    "dev": "nodemon server/server.js",
+    "start": "node server/server.js",
+    "seed": "node database/seed.js",
+    "migrate": "node database/migrate.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-mysql-session": "^3.0.3",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.23.1",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.11"
+  },
+  "overrides": {
+    "mysql2": "^3.23.1"
+  }
+}

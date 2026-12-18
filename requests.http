@@ -1,0 +1,198 @@
+@baseUrl = http://localhost:3000/api/v1
+@reservationId = 4
+@userId = 1
+@newAccount = space.student.2026@example.test
+
+### Config: public success
+GET {{baseUrl}}/config
+
+### Config: not found failure
+GET {{baseUrl}}/config/missing
+
+### Local demo login: success (APP_ENV=local, AUTH_DRIVER=dev, loopback only)
+POST {{baseUrl}}/auth/dev-login
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{}
+
+### Current user: success
+GET {{baseUrl}}/me
+
+### Users list: success (Admin)
+GET {{baseUrl}}/users
+
+### User detail: success (Admin)
+GET {{baseUrl}}/users/{{userId}}
+
+### User detail: failure (unknown ID)
+GET {{baseUrl}}/users/99999
+
+### Rooms list: success
+GET {{baseUrl}}/rooms
+
+### Room detail: success
+GET {{baseUrl}}/rooms/3
+
+### Room detail: failure (unknown ID)
+GET {{baseUrl}}/rooms/99999
+
+### Reservation list: success
+GET {{baseUrl}}/reservations
+
+### Reservation create: success (201)
+POST {{baseUrl}}/reservations
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{
+  "room_id": 3,
+  "type": "MAKEUP",
+  "date": "2026-12-19",
+  "start_time": "08:00",
+  "end_time": "09:00",
+  "purpose": "IT 101 make-up class"
+}
+
+### Reservation create: failure (400, required fields)
+POST {{baseUrl}}/reservations
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{
+  "room_id": 3
+}
+
+### Reservation detail: success
+GET {{baseUrl}}/reservations/{{reservationId}}
+
+### Reservation detail: failure (unknown ID)
+GET {{baseUrl}}/reservations/99999
+
+### Reservation PATCH: success
+PATCH {{baseUrl}}/reservations/{{reservationId}}
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{
+  "purpose": "Updated make-up class"
+}
+
+### Reservation PATCH: failure (invalid body)
+PATCH {{baseUrl}}/reservations/{{reservationId}}
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{}
+
+### Reservation PUT: success
+PUT {{baseUrl}}/reservations/{{reservationId}}
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{
+  "purpose": "Updated by PUT"
+}
+
+### Reservation PUT: failure (unknown ID)
+PUT {{baseUrl}}/reservations/99999
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{
+  "purpose": "No such reservation"
+}
+
+### Reservation DELETE: failure (unknown ID)
+DELETE {{baseUrl}}/reservations/99999
+X-Requested-With: XMLHttpRequest
+
+### Reservation DELETE: success (204)
+DELETE {{baseUrl}}/reservations/{{reservationId}}
+X-Requested-With: XMLHttpRequest
+
+### Logout before unauthenticated failure checks
+POST {{baseUrl}}/auth/logout
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{}
+
+### Current user: failure without session (401)
+GET {{baseUrl}}/me
+
+### User list: failure without Admin session (401)
+GET {{baseUrl}}/users
+
+### Register: success (201)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{
+  "first_name": "Sample",
+  "last_name": "Student",
+  "email": "{{newAccount}}",
+  "password": "SpaceTest#2026",
+  "password_confirm": "SpaceTest#2026"
+}
+
+### Register: failure (duplicate email)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{
+  "first_name": "Sample",
+  "last_name": "Student",
+  "email": "{{newAccount}}",
+  "password": "SpaceTest#2026",
+  "password_confirm": "SpaceTest#2026"
+}
+
+### Logout: success
+POST {{baseUrl}}/auth/logout
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{}
+
+### Password login: success
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{
+  "email": "{{newAccount}}",
+  "password": "SpaceTest#2026"
+}
+
+### Current user: success after password login
+GET {{baseUrl}}/me
+
+### Admin users endpoint: failure for Student role (403)
+GET {{baseUrl}}/users
+
+### Password login: failure (generic credentials error)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{
+  "email": "{{newAccount}}",
+  "password": "incorrect"
+}
+
+### Logout: success after login
+POST {{baseUrl}}/auth/logout
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{}
+
+### Dev login: failure without local dev mode or when not from loopback
+POST {{baseUrl}}/auth/dev-login
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{}

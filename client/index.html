@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SPACE helps the DOrSU IT Program find rooms and manage class reservations.">
+    <title>SPACE · Find a room</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/app.css">
+  </head>
+  <body>
+    <header class="site-header"><a class="brand" href="/">SPACE<span> / DOrSU IT</span></a><nav aria-label="Main navigation"><a href="/">Rooms</a><a href="/login.html">Sign in</a></nav></header>
+    <main class="container page-shell">
+      <section class="hero"><div><p class="eyebrow">SCHEDULING PLATFORM FOR ACADEMIC CLASSES &amp; EVENTS</p><h1>Find a room for what’s next.</h1><p class="lead">See available spaces across the IT Building and make a reservation request.</p></div><img src="/img/campus.jpg" alt="DOrSU campus grounds" class="hero-image"></section>
+      <section class="toolbar" aria-label="Room search"><label class="search-box"><span class="visually-hidden">Search rooms</span><input id="room-search" class="form-control" type="search" placeholder="Search rooms or buildings"></label><a class="btn btn-primary" href="/app/reservation.html">Request a reservation</a></section>
+      <section><div class="section-heading"><div><p class="eyebrow">ROOM DIRECTORY</p><h2>Rooms</h2></div><span id="room-count" class="muted"></span></div><div id="room-list" class="room-grid" aria-live="polite"></div></section>
+      <section class="guide-card"><div><p class="eyebrow">QUICK GUIDE</p><h2>How to request a room</h2><p>Choose an available room, set the date and time, then submit your request for review.</p></div><video controls preload="metadata" poster="/img/campus.jpg"><source src="/media/guide.mp4" type="video/mp4"><track kind="captions" src="/media/guide.vtt" srclang="en" label="English" default>Your browser does not support embedded video.</video></section>
+    </main>
+    <footer class="site-footer">SPACE · DOrSU Information Technology Program</footer>
+    <script type="module" src="/js/controllers/rooms.controller.js"></script>
+  </body>
+</html>

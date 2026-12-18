@@ -1,0 +1,7 @@
+[
+  {"id":3,"room_no":"RM-0003","code":"LAB-201","name":"Computer Lab 1","building":"IT Building","floor":2,"capacity":35,"room_type":"LABORATORY","is_active":1,"notes":"PCs not working; used as a plain room","photo_count":0},
+  {"id":4,"room_no":"RM-0004","code":"LAB-202","name":"Computer Lab 2","building":"IT Building","floor":2,"capacity":30,"room_type":"LABORATORY","is_active":1,"notes":"Flexible seating for group work","photo_count":0},
+  {"id":1,"room_no":"RM-0001","code":"IT-101","name":"IT Classroom 1","building":"IT Building","floor":1,"capacity":40,"room_type":"CLASSROOM","is_active":1,"notes":"Projector available","photo_count":1},
+  {"id":2,"room_no":"RM-0002","code":"IT-102","name":"IT Classroom 2","building":"IT Building","floor":1,"capacity":35,"room_type":"CLASSROOM","is_active":1,"notes":"Quiet study and class space","photo_count":0},
+  {"id":5,"room_no":"RM-0005","code":"IT-201","name":"IT Discussion Room","building":"IT Building","floor":2,"capacity":20,"room_type":"CLASSROOM","is_active":1,"notes":"Good for review sessions","photo_count":0}
+]

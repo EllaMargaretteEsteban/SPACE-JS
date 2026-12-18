@@ -1,0 +1,24 @@
+name: Deploy SPACE
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render deployment
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then
+            echo "::warning::Set the RENDER_DEPLOY_HOOK_URL repository secret to enable live deployments."
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 3 --retry-delay 2 "$DEPLOY_HOOK_URL"
