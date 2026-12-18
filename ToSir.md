@@ -149,3 +149,7 @@ For an instructor-facing Codespaces demo, set `NODE_ENV=production`, `APP_ENV=pr
 ### Hosted Express server
 
 GitHub Pages cannot run Node.js or connect to MySQL. For a hosted server version, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), which describes the optional Render and MySQL-compatible database setup. That deployment needs a configured database and private environment variables; the Pages link alone does not deploy the Express server.
+
+
+## Contributors
+- John Rey M. Capote (`@johnlovena24-oss`)
