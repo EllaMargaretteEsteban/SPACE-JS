@@ -22,14 +22,16 @@ Demo accounts use `SpaceDemo#2026`. They are sample accounts for local demonstra
 
 ## Deploy from GitHub
 
-The application server must run on a Node hosting service; GitHub stores the source and triggers deployments. The included Render Blueprint and GitHub Actions workflow use a Render web service with an externally provisioned MySQL 8 database.
+The application server must run on a Node hosting service; GitHub stores the source and triggers deployments. The included Render Blueprint uses a free Render web service with a MySQL-compatible TiDB Cloud Starter database. GitHub Pages alone cannot run the Express server.
 
 1. Push this project directory to a GitHub repository.
-2. Provision a MySQL 8 database reachable by the hosting service. Keep its host, port, database name, username, and password available.
+2. Create a TiDB Cloud Starter instance within its free monthly quota. Keep its MySQL-compatible host, port, database name, username, and password available.
 3. In Render, create a Blueprint from the GitHub repository and confirm the `render.yaml` service. Add the database credentials and a unique `SESSION_SECRET` in the service environment.
-4. The Render service runs `npm run migrate` before each deployment. The configured MySQL account must have schema migration privileges. Do not run `npm run seed` on a public database.
+4. The Render free service runs `npm run migrate` during each build. The database account needs schema migration privileges. Do not run `npm run seed` on the public database.
 5. Create a Render deploy hook and save its URL as the GitHub Actions repository secret `RENDER_DEPLOY_HOOK_URL`.
-6. Push to `main`. The GitHub Actions workflow requests a Render deployment. Configure the production domain and HTTPS in Render.
+6. Push to `main`. The GitHub Actions workflow requests a Render deployment. The free web service sleeps after 15 minutes without traffic and can take about a minute to wake. Configure the public URL and HTTPS in Render.
+
+This no-cost setup is for a school demo or prototype. TiDB is MySQL-protocol compatible, but it is not identical to MySQL; validate the supplied schema and workflows before using real academic records. Keep database usage within the provider's free quota to avoid charges.
 
 See [RUN-ON-IPAD.md](RUN-ON-IPAD.md) for the iPad workflow and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for deployment configuration details.
 
