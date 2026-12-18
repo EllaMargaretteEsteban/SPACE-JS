@@ -1,4 +1,5 @@
 import View from './View.js';
+import { siteUrl } from '../site.js';
 
 export default class RoomsView extends View {
   render(rooms) {
@@ -18,7 +19,7 @@ export default class RoomsView extends View {
   }
 
   updateItem(link, room) {
-    link.href = `/app/room.html?id=${encodeURIComponent(room.id)}`;
+    link.href = siteUrl(`app/room.html?id=${encodeURIComponent(room.id)}`);
     link.querySelector('.room-code').textContent = room.code;
     link.querySelector('h3').textContent = room.name;
     link.querySelector('p').textContent = `${room.building} · Floor ${room.floor}`;

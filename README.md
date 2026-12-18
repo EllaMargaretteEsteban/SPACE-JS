@@ -20,20 +20,17 @@ SPACE is a web application for academic schedules, attendance, room reservations
 
 Demo accounts use `SpaceDemo#2026`. They are sample accounts for local demonstration only. Do not seed or use them on a public production database.
 
-## Deploy from GitHub
+## Publish a public demo with GitHub Pages
 
-The application server must run on a Node hosting service; GitHub stores the source and triggers deployments. The included Render Blueprint uses a free Render web service with a MySQL-compatible TiDB Cloud Starter database. GitHub Pages alone cannot run the Express server.
+This repository includes a Pages workflow that publishes the browser interface at `https://ellamargaretteesteban.github.io/SPACE-JS/`. In the repository, open **Settings → Pages**, change **Build and deployment → Source** to **GitHub Actions**, and save. Push to `main` to run the workflow; the link becomes available after its Pages deployment finishes.
 
-1. Push this project directory to a GitHub repository.
-2. Create a TiDB Cloud Starter instance within its free monthly quota. Keep its MySQL-compatible host, port, database name, username, and password available.
-3. In Render, create a Blueprint from the GitHub repository and confirm the `render.yaml` service. Add the database credentials and a unique `SESSION_SECRET` in the service environment.
-4. The Render free service runs `npm run migrate` during each build. The database account needs schema migration privileges. Do not run `npm run seed` on the public database.
-5. Create a Render deploy hook and save its URL as the GitHub Actions repository secret `RENDER_DEPLOY_HOOK_URL`.
-6. Push to `main`. The GitHub Actions workflow requests a Render deployment. The free web service sleeps after 15 minutes without traffic and can take about a minute to wake. Configure the public URL and HTTPS in Render.
+The Pages site is a static demo. Sign-in is simulated, and reservations are saved in the visitor's browser only. It does not use the Express API, MySQL database, or share reservations between visitors. GitHub Pages cannot run the Node/Express server.
 
-This no-cost setup is for a school demo or prototype. TiDB is MySQL-protocol compatible, but it is not identical to MySQL; validate the supplied schema and workflows before using real academic records. Keep database usage within the provider's free quota to avoid charges.
+## Deploy the full application
 
-See [RUN-ON-IPAD.md](RUN-ON-IPAD.md) for the iPad workflow and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for deployment configuration details.
+For server-backed accounts and shared database records, deploy the Express server separately using a Node host and MySQL-compatible database. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the optional Render and TiDB setup and its free-tier limits.
+
+See [RUN-ON-IPAD.md](RUN-ON-IPAD.md) for the iPad workflow and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for server deployment configuration details.
 
 ## Main pages
 

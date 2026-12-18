@@ -1,8 +1,16 @@
-# No-cost demo deployment
+# Deployment options
+
+## GitHub Pages browser demo
+
+The `Publish GitHub Pages demo` workflow builds the static browser client from `client/` and publishes it through GitHub Pages. Set the repository's Pages source to **GitHub Actions** in **Settings → Pages**, then push to `main` or run the workflow manually. The project URL is `https://ellamargaretteesteban.github.io/SPACE-JS/`.
+
+This demo simulates sign-in and keeps reservations in local browser storage. Each browser has its own data. It does not connect to the Express server or MySQL database, and it is not suitable for real user accounts or shared academic records.
+
+## Optional server deployment
 
 ## Hosting model
 
-GitHub stores the repository and runs the deployment workflow. Render runs the Express service. TiDB Cloud Starter provides a MySQL-protocol-compatible database within its free monthly quota. GitHub Pages serves static files and cannot run this Express server.
+GitHub stores the repository and can trigger deployments. Render runs the Express service. TiDB Cloud Starter provides a MySQL-protocol-compatible database within its free monthly quota. GitHub Pages serves static files and cannot run this Express server.
 
 The root `render.yaml` defines a free Node web service, production environment keys, a health check, and a build-time migration command. `/.github/workflows/deploy.yml` triggers deployments through a Render deploy hook after pushes to `main`.
 

@@ -1,6 +1,7 @@
 import api from '../api.js';
 import { setUser } from '../model.js';
 import AuthView from '../views/AuthView.js';
+import { siteUrl } from '../site.js';
 
 const forms = [document.querySelector('#login-form'), document.querySelector('#register-form')].filter(Boolean);
 for (const form of forms) {
@@ -26,7 +27,7 @@ for (const form of forms) {
       const result = await api.post(`/auth/${register ? 'register' : 'login'}`, values);
       setUser(result.user);
       view.renderSuccess(register ? 'Your account is ready.' : 'Signed in successfully.');
-      location.assign('/');
+      location.assign(siteUrl(''));
     } catch (error) {
       view.renderError(error.message);
       const fieldName = Object.keys(error.fields || {})[0];
