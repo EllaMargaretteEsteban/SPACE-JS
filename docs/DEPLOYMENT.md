@@ -48,7 +48,3 @@ The session cookie is marked Secure in production. Express trusts Render's rever
 - TiDB Cloud Starter has a published free quota. Keep database use within the allowance and do not enable paid overages if the requirement is zero charges.
 - TiDB speaks the MySQL protocol and supports much of MySQL 8, but it is not the MySQL server. Validate the supplied migrations and application flows against the selected TiDB cluster before relying on it. For example, TiDB's `CHECK` constraints are disabled by default unless enabled.
 - This pairing is intended for a classroom demonstration or prototype, not an always-on production service. Back up any data you need to keep.
-
-## iPad workflow
-
-Use GitHub Codespaces to edit this project from an iPad. Codespaces is a development environment and stops when idle or deleted; it is not the public deployment. Push to `main` to trigger the configured Render deployment.
