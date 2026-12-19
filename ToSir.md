@@ -153,3 +153,4 @@ GitHub Pages cannot run Node.js or connect to MySQL. For a hosted server version
 
 ## Contributors
 - John Rey M. Capote (`@johnlovena24-oss`)
+
